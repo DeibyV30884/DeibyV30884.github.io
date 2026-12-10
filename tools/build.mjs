@@ -554,7 +554,7 @@ write('404.html', `<!doctype html>
 const urls = [];
 for (const l of LANGS) { urls.push(SITE + homePath(l)); projects.forEach((p) => urls.push(SITE + projPath(l, p))); }
 // Landing de servicios (proyecto aparte, generado en ~/servicios-landing)
-for (const u of ['services/', 'es/servicios/', 'es/servicios/casos/coraje-esperanza/', 'es/servicios/casos/citas-medicas/', 'es/servicios/casos/entregas/', 'es/servicios/casos/libro-de-la-lengua/', 'services/cases/coraje-esperanza/', 'services/cases/medical-appointments/', 'services/cases/delivery-platform/', 'services/cases/libro-de-la-lengua/']) urls.push(SITE + '/' + u);
+for (const u of ['services/', 'es/servicios/', 'es/servicios/casos/coraje-esperanza/', 'es/servicios/casos/citas-medicas/', 'es/servicios/casos/entregas/', 'es/servicios/casos/libro-de-la-lengua/', 'services/cases/coraje-esperanza/', 'services/cases/medical-appointments/', 'services/cases/delivery-platform/', 'services/cases/libro-de-la-lengua/', 'es/servicios/privacidad/', 'services/privacy/']) urls.push(SITE + '/' + u);
 fs.writeFileSync(path.join(root, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${u}</loc><lastmod>2026-11-18</lastmod></url>`).join('\n')}\n</urlset>\n`);
 console.log('sitemap.xml actualizado');
